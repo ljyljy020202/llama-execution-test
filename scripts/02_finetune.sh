@@ -2,8 +2,8 @@
 set -euo pipefail
 
 : "${BASE_MODEL:?BASE_MODEL is required}"
-: "${TRAIN_FILE:=/data/train.jsonl}"
-: "${VALID_FILE:=/data/valid.jsonl}"
+: "${TRAIN_FILE:=/data/samples/conversation/conversation_train_v1.jsonl}"
+: "${VALID_FILE:=/data/samples/conversation/conversation_valid_v1.jsonl}"
 : "${OUTPUT_DIR:=/outputs}"
 
 : "${EPOCHS:=3}"

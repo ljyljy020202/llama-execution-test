@@ -29,11 +29,12 @@ mkdir -p "${HOME}/.cache/huggingface"
 
 case "${MODE}" in
   all)      CONTAINER_SCRIPT="/workspace/scripts/run_all_inside_container.sh" ;;
+  validate) CONTAINER_SCRIPT="/workspace/scripts/00_validate_data.sh" ;;
   pretest)  CONTAINER_SCRIPT="/workspace/scripts/01_pretest.sh" ;;
   finetune) CONTAINER_SCRIPT="/workspace/scripts/02_finetune.sh" ;;
   posttest) CONTAINER_SCRIPT="/workspace/scripts/03_posttest.sh" ;;
   *)
-    echo "Usage: ./run.sh [all|pretest|finetune|posttest]"
+    echo "Usage: ./run.sh [all|validate|pretest|finetune|posttest]"
     exit 1
     ;;
 esac
@@ -47,9 +48,10 @@ docker run --rm --gpus all --ipc=host \
   -e HF_TOKEN="${HF_TOKEN}" \
   -e HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
   -e BASE_MODEL="${BASE_MODEL}" \
-  -e TRAIN_FILE="${TRAIN_FILE:-/data/train.jsonl}" \
-  -e VALID_FILE="${VALID_FILE:-/data/valid.jsonl}" \
-  -e TEST_FILE="${TEST_FILE:-/data/test.jsonl}" \
+  -e TRAIN_FILE="${TRAIN_FILE:-/data/samples/conversation/conversation_train_v1.jsonl}" \
+  -e VALID_FILE="${VALID_FILE:-/data/samples/conversation/conversation_valid_v1.jsonl}" \
+  -e TEST_FILE="${TEST_FILE:-/data/samples/conversation/conversation_test_v1.jsonl}" \
+  -e SPLIT_MANIFEST="${SPLIT_MANIFEST:-/data/split_manifest_v1.json}" \
   -e OUTPUT_DIR="/outputs" \
   -e MAX_SAMPLES="${MAX_SAMPLES:-0}" \
   -e EPOCHS="${EPOCHS:-3}" \

@@ -6,7 +6,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
 
-from common import calc_binary_metrics, make_prompt, normalize_label, parse_prediction
+from common import calc_binary_metrics, get_row_label, make_prompt, parse_prediction
 
 
 def load_model(model_name: str, adapter_path: str | None = None, use_4bit: bool = True):
@@ -56,9 +56,10 @@ def main():
     y_true, y_pred, rows = [], [], []
 
     for row in ds:
-        text = row.get("text", "")
-        label = normalize_label(row.get("label", ""))
-        prompt = make_prompt(text)
+        instruction = row.get("instruction", "")
+        user_input = row.get("input", "")
+        label = get_row_label(row)
+        prompt = make_prompt(instruction, user_input)
 
         inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=1024)
         inputs = {k: v.to(model.device) for k, v in inputs.items()}
@@ -80,7 +81,11 @@ def main():
 
         rows.append(
             {
-                "text": text,
+                "sample_id": row.get("sample_id"),
+                "sample_type": row.get("sample_type"),
+                "parent_conversation_id": row.get("parent_conversation_id"),
+                "instruction": instruction,
+                "input": user_input,
                 "label": label,
                 "prediction": pred,
                 "raw_output": generated.strip(),

@@ -12,15 +12,16 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
-from common import make_prompt, normalize_label
+from common import get_row_label, make_prompt
 
 
 def to_train_text(row):
-    text = row.get("text", "")
-    label = normalize_label(row.get("label", ""))
-    if label not in {"SAFE", "FRAUD"}:
-        label = "SAFE"
-    prompt = make_prompt(text)
+    instruction = row.get("instruction", "")
+    user_input = row.get("input", "")
+    label = get_row_label(row)
+    if label not in {"0", "1"}:
+        label = "0"
+    prompt = make_prompt(instruction, user_input)
     full_text = f"{prompt}\\n{label}"
     return {"train_text": full_text}
 

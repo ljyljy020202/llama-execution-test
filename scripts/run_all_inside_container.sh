@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+/workspace/scripts/00_validate_data.sh
 /workspace/scripts/01_pretest.sh
 /workspace/scripts/02_finetune.sh
 /workspace/scripts/03_posttest.sh

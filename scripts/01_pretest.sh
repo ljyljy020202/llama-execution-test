@@ -2,7 +2,7 @@
 set -euo pipefail
 
 : "${BASE_MODEL:?BASE_MODEL is required}"
-: "${TEST_FILE:=/data/test.jsonl}"
+: "${TEST_FILE:=/data/samples/conversation/conversation_test_v1.jsonl}"
 : "${MAX_SAMPLES:=0}"
 : "${OUTPUT_DIR:=/outputs}"
 
